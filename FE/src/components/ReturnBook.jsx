@@ -17,6 +17,8 @@ export default function ReturnBook({
   const [renewDays, setRenewDays] = useState(7);
   const [notes, setNotes] = useState("");
   const [returnSuccess, setReturnSuccess] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isRenewing, setIsRenewing] = useState(false);
 
   // If a transaction was pre-selected (e.g., clicked from Dashboard), set it active
   useEffect(() => {
@@ -121,7 +123,7 @@ export default function ReturnBook({
   const totalDamageFines = Object.values(damageFines).reduce((sum, current) => sum + current, 0);
   const grandTotalFine = overdueStats.fine + totalDamageFines;
 
-  const handleConfirmReturn = (e) => {
+  const handleConfirmReturn = async (e) => {
     e.preventDefault();
     if (!activeTransaction) return;
 
@@ -134,22 +136,29 @@ export default function ReturnBook({
       notes: notes + (totalDamageFines > 0 ? ` | Thu thêm phí hao mòn/mất sách: ${totalDamageFines.toLocaleString("vi-VN")}đ` : "")
     };
 
-    onReturnComplete(returnDetails.transactionId, returnedBookIds, grandTotalFine, returnDetails.returnDate, returnDetails.notes);
-    
-    setReturnSuccess({
-      ...activeTransaction,
-      returnDate: returnDetails.returnDate,
-      daysOverdue: overdueStats.days,
-      lateFine: overdueStats.fine,
-      damageFine: totalDamageFines,
-      totalFine: grandTotalFine,
-      bookConditions
-    });
+    try {
+      setIsSubmitting(true);
+      await onReturnComplete(returnDetails.transactionId, returnedBookIds, grandTotalFine, returnDetails.returnDate, returnDetails.notes);
 
-    setActiveTransaction(null);
+      setReturnSuccess({
+        ...activeTransaction,
+        returnDate: returnDetails.returnDate,
+        daysOverdue: overdueStats.days,
+        lateFine: overdueStats.fine,
+        damageFine: totalDamageFines,
+        totalFine: grandTotalFine,
+        bookConditions
+      });
+
+      setActiveTransaction(null);
+    } catch (err) {
+      alert(err.message || "Khong the tra sach.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleRenew = () => {
+  const handleRenew = async () => {
     if (!activeTransaction) return;
     if (overdueStats.days > 0) {
       alert("Sách đã quá hạn! Vui lòng làm thủ tục Trả sách và thanh toán phí phạt trước khi mượn lại.");
@@ -160,11 +169,16 @@ export default function ReturnBook({
     currentDue.setDate(currentDue.getDate() + parseInt(renewDays));
     const newDueDateStr = currentDue.toISOString().split("T")[0];
 
-    onRenewComplete(activeTransaction.id, newDueDateStr);
-    alert(`Gia hạn thành công thêm ${renewDays} ngày! Hạn trả mới: ${newDueDateStr}`);
-    
-    // Refresh page state
-    setActiveTransaction(null);
+    try {
+      setIsRenewing(true);
+      await onRenewComplete(activeTransaction.id, newDueDateStr);
+      alert(`Gia hạn thành công thêm ${renewDays} ngày! Hạn trả mới: ${newDueDateStr}`);
+      setActiveTransaction(null);
+    } catch (err) {
+      alert(err.message || "Khong the gia han.");
+    } finally {
+      setIsRenewing(false);
+    }
   };
 
   if (returnSuccess) {
@@ -442,6 +456,7 @@ export default function ReturnBook({
                   type="button"
                   className="btn btn-primary flex-grow justify-center"
                   onClick={handleConfirmReturn}
+                  disabled={isSubmitting}
                 >
                   Xác Nhận Trả Sách
                 </button>
@@ -461,6 +476,7 @@ export default function ReturnBook({
                       type="button"
                       className="btn btn-secondary btn-renew"
                       onClick={handleRenew}
+                      disabled={isRenewing}
                       title="Gia hạn phiếu mượn"
                     >
                       <RefreshCw size={14} /> Gia hạn

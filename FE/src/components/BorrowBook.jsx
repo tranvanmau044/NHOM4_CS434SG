@@ -16,6 +16,7 @@ export default function BorrowBook({ books, members, onBorrowComplete }) {
   });
   const [notes, setNotes] = useState("");
   const [receipt, setReceipt] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Filter members
   const filteredMembers = members.filter(m => 
@@ -67,7 +68,7 @@ export default function BorrowBook({ books, members, onBorrowComplete }) {
     setSelectedBooks(selectedBooks.filter(b => b.id !== bookId));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!selectedMember) {
       alert("Vui lòng chọn độc giả!");
@@ -92,11 +93,15 @@ export default function BorrowBook({ books, members, onBorrowComplete }) {
       notes
     };
 
-    // Callback to update global state
-    onBorrowComplete(newTransaction, selectedBooks.map(b => b.id), selectedMember.id);
-    
-    // Set receipt for success view
-    setReceipt(newTransaction);
+    try {
+      setIsSubmitting(true);
+      const savedTransaction = await onBorrowComplete(newTransaction, selectedBooks.map(b => b.id), selectedMember.id);
+      setReceipt(savedTransaction || newTransaction);
+    } catch (err) {
+      alert(err.message || "Khong the tao phieu muon.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -385,7 +390,7 @@ export default function BorrowBook({ books, members, onBorrowComplete }) {
               <button
                 type="submit"
                 className="btn btn-primary w-full justify-center btn-lg mt-4"
-                disabled={!selectedMember || selectedBooks.length === 0}
+                disabled={!selectedMember || selectedBooks.length === 0 || isSubmitting}
               >
                 Xác Nhận Cho Mượn
               </button>

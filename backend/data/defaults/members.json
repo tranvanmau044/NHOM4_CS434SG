@@ -1,0 +1,42 @@
+[
+  {
+    "id": "member-1",
+    "name": "Nguyễn Văn A",
+    "email": "anguyen@gmail.com",
+    "phone": "0912345678",
+    "code": "TV001",
+    "joinedDate": "2024-05-15",
+    "status": "Hoạt động",
+    "avatarUrl": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100"
+  },
+  {
+    "id": "member-2",
+    "name": "Trần Thị B",
+    "email": "btran@gmail.com",
+    "phone": "0987654321",
+    "code": "TV002",
+    "joinedDate": "2024-06-20",
+    "status": "Hoạt động",
+    "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100"
+  },
+  {
+    "id": "member-3",
+    "name": "Lê Hoàng C",
+    "email": "cle@gmail.com",
+    "phone": "0905123456",
+    "code": "TV003",
+    "joinedDate": "2024-08-10",
+    "status": "Hoạt động",
+    "avatarUrl": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&q=80&w=100"
+  },
+  {
+    "id": "member-4",
+    "name": "Phạm Minh D",
+    "email": "dpham@gmail.com",
+    "phone": "0933998877",
+    "code": "TV004",
+    "joinedDate": "2024-11-01",
+    "status": "Bị khóa",
+    "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
+  }
+]

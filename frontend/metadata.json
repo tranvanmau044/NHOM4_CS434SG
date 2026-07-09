@@ -1,0 +1,6 @@
+{
+  "name": "Thư viện số",
+  "description": "Hệ thống quản lý thư viện số hiện đại, trực quan, hỗ trợ theo dõi kho sách, thành viên, giao dịch mượn trả và báo cáo số liệu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

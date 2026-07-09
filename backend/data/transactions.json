@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tx-1",
+    "bookId": "book-2",
+    "bookTitle": "Nhà Giả Kim",
+    "memberId": "member-1",
+    "memberName": "Nguyễn Văn A",
+    "borrowDate": "2026-06-15",
+    "dueDate": "2026-06-30",
+    "status": "Quá hạn",
+    "notes": "Mượn ôn tập hè"
+  },
+  {
+    "id": "tx-2",
+    "bookId": "book-4",
+    "bookTitle": "Kinh tế học cơ bản",
+    "memberId": "member-3",
+    "memberName": "Lê Hoàng C",
+    "borrowDate": "2026-05-10",
+    "dueDate": "2026-05-24",
+    "status": "Quá hạn",
+    "notes": "Chưa liên hệ được với thành viên"
+  },
+  {
+    "id": "tx-3",
+    "bookId": "book-1",
+    "bookTitle": "Đắc Nhân Tâm",
+    "memberId": "member-2",
+    "memberName": "Trần Thị B",
+    "borrowDate": "2026-06-01",
+    "dueDate": "2026-06-15",
+    "returnDate": "2026-06-12",
+    "status": "Đã trả",
+    "notes": "Sách trả nguyên vẹn"
+  },
+  {
+    "id": "tx-4",
+    "bookId": "book-3",
+    "bookTitle": "Clean Code",
+    "memberId": "member-2",
+    "memberName": "Trần Thị B",
+    "borrowDate": "2026-06-25",
+    "dueDate": "2026-07-09",
+    "status": "Đang mượn",
+    "notes": "Tài liệu nghiên cứu môn Công nghệ phần mềm"
+  }
+]

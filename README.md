@@ -1,102 +1,157 @@
-# Athenaeum - Hệ Thống Quản Lý Thư Viện (React + Vite)
+# Athenaeum - Hệ Thống Quản Lý Thư Viện (Full Stack)
 
-Dự án này là một ứng dụng Web SPA (Single Page Application) giúp quản lý các hoạt động cơ bản của thư viện như: xem tổng quan (Dashboard), mượn sách, trả sách/gia hạn và xem nhật ký giao dịch.
-
----
-
-## 🛠️ Công Nghệ Sử Dụng
-
-- **Frontend Core**: React 19.x, JavaScript (ES6+)
-- **Build Tool**: Vite 8.x (Hỗ trợ HMR cực nhanh)
-- **Styling**: CSS thuần (Vanilla CSS) viết trong `src/App.css` và `src/index.css`
-- **Icons**: `lucide-react`
-- **Linting**: Oxlint (Công cụ linting siêu tốc bằng Rust)
+Dự án Athenaeum là một ứng dụng quản lý thư viện hoàn chỉnh bao gồm Frontend (React + Vite) và Backend (Node.js + Express + MongoDB), hỗ trợ các tính năng thiết thực:
+- **Dashboard**: Thống kê số lượng sách, độc giả, phiếu mượn hoạt động và quá hạn.
+- **Mượn sách (Borrow)**: Tạo phiếu mượn sách cho độc giả với cơ chế tự động kiểm tra số lượng sách khả dụng, trạng thái thẻ độc giả, và giới hạn mượn.
+- **Trả sách / Gia hạn (Return & Renew)**: Quản lý việc hoàn trả sách, gia hạn hạn trả, tính toán tiền phạt tự động nếu quá hạn.
+- **Nhật ký giao dịch (Transactions)**: Tra cứu lịch sử mượn trả sách, hỗ trợ lọc trạng thái, tìm kiếm.
 
 ---
 
-## 🚀 Hướng Dẫn Cài Đặt & Chạy Dự Án
+## 🏗️ Kiến Trúc Hệ Thống
 
-### 1. Cài đặt các thư viện cần thiết
-Mở terminal tại thư mục `FE` và chạy lệnh sau để cài đặt các package:
-```bash
-npm install
-```
-
-### 2. Chạy ứng dụng ở môi trường phát triển (Development)
-Để chạy dự án local với tính năng Hot Module Replacement (HMR):
-```bash
-npm run dev
-```
-Sau đó, truy cập đường dẫn local hiển thị trên terminal (thông thường là `http://localhost:5173`).
-
-### 3. Kiểm tra lỗi cú pháp (Linting)
-Sử dụng Oxlint để phân tích code nhanh chóng:
-```bash
-npm run lint
-```
-
-### 4. Đóng gói ứng dụng (Production Build)
-Tạo bản build sản phẩm tối ưu trong thư mục `dist`:
-```bash
-npm run build
-```
+Dự án được chia thành 2 phần chính:
+1. **Frontend (FE)**: Ứng dụng SPA viết bằng React 19 kết hợp với Vite 8. Giao diện được thiết kế hiện đại bằng CSS thuần (Vanilla CSS) và bộ icon sinh động từ `lucide-react`.
+2. **Backend (BE)**: RESTful API viết bằng Express, kết nối cơ sở dữ liệu MongoDB (thông qua Mongoose ODM). Khi khởi động lần đầu, Backend sẽ tự động nạp dữ liệu mẫu (seed database) từ dữ liệu mock của Frontend nếu các collections trong database trống.
 
 ---
 
 ## 📂 Cấu Trúc Thư Mục Dự Án
 
 ```text
-FE/
-├── public/              # Chứa các file tĩnh (ảnh, icon...)
-├── src/
-│   ├── assets/          # Tài nguyên hình ảnh, font chữ...
-│   ├── components/      # Các component giao diện chính
-│   │   ├── Dashboard.jsx     # Bảng điều khiển thống kê dữ liệu
-│   │   ├── BorrowBook.jsx    # Giao diện lập phiếu mượn sách
-│   │   ├── ReturnBook.jsx    # Giao diện trả sách và gia hạn hạn mượn
-│   │   └── Transactions.jsx  # Nhật ký bộ lọc lịch sử mượn/trả sách
-│   ├── App.css          # Tệp định dạng CSS chính (Layout, Components)
-│   ├── App.jsx          # File quản lý trạng thái (State) và điều hướng Tab
-│   ├── index.css        # Reset CSS và thiết lập biến màu CSS (variables)
-│   ├── main.jsx         # Điểm khởi đầu (Entry point) của ứng dụng
-│   └── mockData.js      # Dữ liệu giả lập ban đầu (Sách, Độc giả, Giao dịch)
-├── package.json         # Định nghĩa các script chạy và phiên bản thư viện
-└── vite.config.js       # Cấu hình dự án với Vite
+NHOM4_CS434SG/
+├── BE/                           # BACKEND SERVER
+│   ├── src/
+│   │   └── server.js             # Mã nguồn chính của Server (Express, Mongoose Models & Routes)
+│   ├── .env.example              # File cấu hình môi trường mẫu của Backend
+│   ├── package.json              # Script chạy server và danh sách dependencies
+│   └── README.md                 # Hướng dẫn chạy Backend
+│
+├── FE/                           # FRONTEND CLIENT
+│   ├── public/                   # Thư mục chứa các tài nguyên tĩnh
+│   ├── src/
+│   │   ├── assets/               # Hình ảnh, fonts...
+│   │   ├── components/           # Các Component React
+│   │   │   ├── Dashboard.jsx     # Bảng điều khiển, biểu đồ thống kê
+│   │   │   ├── BorrowBook.jsx    # Component xử lý mượn sách
+│   │   │   ├── ReturnBook.jsx    # Component xử lý trả sách và gia hạn
+│   │   │   └── Transactions.jsx  # Component hiển thị nhật ký giao dịch
+│   │   ├── App.css               # Định dạng giao diện chính (layout, components)
+│   │   ├── App.jsx               # Điểm tích hợp luồng dữ liệu (State, React hooks)
+│   │   ├── index.css             # Thiết lập CSS Reset và CSS Variables màu sắc
+│   │   ├── main.jsx              # Điểm khởi tạo ứng dụng React
+│   │   ├── api.js                # Client gọi REST API kết nối Backend
+│   │   └── mockData.js           # Dữ liệu giả lập ban đầu để seed
+│   ├── .env.example              # File cấu hình môi trường mẫu của Frontend
+│   ├── package.json              # Phiên bản React/Vite, scripts chạy & Oxlint
+│   └── vite.config.js            # File cấu hình Vite
+│
+└── README.md                     # Tài liệu hướng dẫn này (Root README)
 ```
+
+---
+
+## 🛠️ Công Nghệ Sử Dụng
+
+### Frontend
+- **Framework**: React 19.x
+- **Build Tool**: Vite 8.x (Hỗ trợ Hot Module Replacement cực nhanh)
+- **Styling**: Vanilla CSS (sử dụng CSS Variables)
+- **Icons**: `lucide-react`
+- **Linting**: Oxlint (Công cụ linting siêu tốc bằng Rust)
+
+### Backend & Database
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: MongoDB
+- **ODM**: Mongoose
+- **CORS**: Hỗ trợ kết nối an toàn chéo nguồn (CORS) giữa FE và BE
+
+---
+
+## 🚀 Hướng Dẫn Cài Đặt & Chạy Dự Án
+
+### Bước 1: Chuẩn bị Cơ sở dữ liệu (MongoDB)
+1. Đảm bảo bạn đã cài đặt và đang chạy dịch vụ **MongoDB** trên máy cục bộ (ví dụ qua MongoDB Compass hoặc Docker).
+2. Chuỗi kết nối mặc định: `mongodb://127.0.0.1:27017/athenaeum`.
+
+### Bước 2: Thiết lập Backend (`BE/`)
+1. Di chuyển vào thư mục `BE`:
+   ```bash
+   cd BE
+   ```
+2. Cài đặt các thư viện cần thiết:
+   ```bash
+   npm install
+   ```
+3. Tạo file cấu hình môi trường `.env` từ `.env.example`:
+   - Trên Windows PowerShell:
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+   - Chỉnh sửa file `.env` nếu cần thiết (cổng chạy server và chuỗi kết nối MongoDB `MONGODB_URI`).
+4. Khởi chạy Backend Server ở chế độ phát triển (Auto-reload khi sửa code):
+   ```bash
+   npm run dev
+   ```
+   *Server sẽ chạy tại: `http://localhost:5000`*
+
+### Bước 3: Thiết lập Frontend (`FE/`)
+1. Di chuyển vào thư mục `FE`:
+   ```bash
+   cd ../FE
+   ```
+2. Cài đặt thư viện:
+   ```bash
+   npm install
+   ```
+3. Tạo file cấu hình môi trường `.env` từ `.env.example`:
+   - Trên Windows PowerShell:
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+   - Chỉnh sửa biến `VITE_API_BASE_URL` trỏ tới Backend API (mặc định: `http://localhost:5000/api`).
+4. Chạy ứng dụng Frontend:
+   ```bash
+   npm run dev
+   ```
+   *Ứng dụng sẽ chạy tại: `http://localhost:5173`*
+5. Kiểm tra lỗi cú pháp (Linting) bằng Oxlint:
+   ```bash
+   npm run lint
+   ```
+
+---
+
+## 📡 Chi Tiết RESTful API (Backend Server)
+
+Các API endpoint được Backend cung cấp cho Client trong [api.js](file:///d:/CS%20434%20SG/FE/src/api.js):
+
+| Phương thức | Endpoint | Mô tả | Yêu cầu Payload |
+| :--- | :--- | :--- | :--- |
+| **GET** | `/api/health` | Kiểm tra trạng thái hoạt động của server | Không |
+| **GET** | `/api/library-data` | Lấy danh sách toàn bộ Sách, Độc giả và Giao dịch | Không |
+| **POST** | `/api/borrows` | Lập một phiếu mượn sách mới | `{ transaction, borrowedBookIds, memberId }` |
+| **PUT** | `/api/returns/:transactionId` | Trả sách, cập nhật số lượng sách và tính tiền phạt | `{ returnedBookIds, finePaid, returnDate, notes }` |
+| **PUT** | `/api/transactions/:transactionId/renew` | Gia hạn ngày trả sách | `{ newDueDate }` |
 
 ---
 
 ## 💡 Hướng Dẫn Code & Phát Triển Tính Năng
 
-### 1. Luồng dữ liệu (State Management)
-Ứng dụng hiện tại lưu trữ trạng thái tại component cha là [App.jsx](file:///d:/CS%20434%20SG/FE/src/App.jsx) thông qua React State:
-- `books`: Danh sách sách hiện có trong thư viện.
-- `members`: Danh sách độc giả.
-- `transactions`: Nhật ký mượn trả sách.
+### 1. Quản lý trạng thái và đồng bộ dữ liệu
+- Luồng trạng thái chính của ứng dụng (`books`, `members`, `transactions`) được tập trung quản lý tại [App.jsx](file:///d:/CS%20434%20SG/FE/src/App.jsx).
+- Khi có thay đổi dữ liệu từ các component con (lập phiếu mượn mới, trả sách hay gia hạn), ứng dụng sẽ thực hiện gọi API tới Backend, sau đó Backend lưu vào MongoDB và trả về dữ liệu mới nhất.
+- Hàm `applyLibraryData(data)` tại `App.jsx` sẽ cập nhật lại State của Frontend để render giao diện tương ứng mà không cần tải lại trang.
 
-Khi có các hành động từ component con (như mượn, trả hoặc gia hạn), component con sẽ gọi các hàm callback được truyền từ cha xuống:
-- `handleBorrowComplete`: Thêm mới giao dịch, trừ số lượng sách khả dụng, tăng số lượng sách đang mượn của độc giả.
-- `handleReturnComplete`: Cập nhật trạng thái giao dịch, cộng lại số lượng sách vào kho, giảm số lượng sách đang mượn của độc giả và ghi nhận tiền phạt (nếu có).
-- `handleRenewComplete`: Thay đổi hạn trả mới cho phiếu mượn.
-
-### 2. Cách mở rộng / Code thêm chức năng
-
-#### A. Thêm dữ liệu giả lập (Mock Data)
-Để bổ sung sách hoặc độc giả mẫu mới, bạn có thể chỉnh sửa trực tiếp trong file [mockData.js](file:///d:/CS%20434%20SG/FE/src/mockData.js).
-
-#### B. Định dạng giao diện & Tạo hiệu ứng
-Giao diện Athenaeum sử dụng hệ thống màu sắc hiện đại dạng CSS Variables trong [index.css](file:///d:/CS%20434%20SG/FE/src/index.css). Để chỉnh sửa layout hoặc giao diện thẻ, hãy tìm class tương ứng trong [App.css](file:///d:/CS%20434%20SG/FE/src/App.css).
-- Khuyến khích sử dụng các biến màu CSS như `--primary-color`, `--card-bg`, v.v. để duy trì sự đồng bộ.
-
-#### C. Tích hợp Backend API (Khi cần thiết)
-Nếu chuyển đổi sang dùng cơ sở dữ liệu thật và backend API:
-1. Thay thế các `initialBooks`, `initialMembers`, `initialTransactions` trong [App.jsx](file:///d:/CS%20434%20SG/FE/src/App.jsx) bằng các API gọi bằng `fetch` hoặc `axios` đặt trong hook `useEffect`.
-2. Chuyển các hàm callback cập nhật state (`handleBorrowComplete`, `handleReturnComplete`, `handleRenewComplete`) thành các API request (POST, PUT) tới máy chủ trước khi cập nhật lại dữ liệu trên giao diện.
+### 2. Định dạng giao diện & Tạo hiệu ứng
+- Biến màu sắc toàn bộ hệ thống (Dark/Light palette) được định nghĩa trong [index.css](file:///d:/CS%20434%20SG/FE/src/index.css).
+- Chi tiết Layout, Cards, Animations và Hiệu ứng di chuột nằm trong [App.css](file:///d:/CS%20434%20SG/FE/src/App.css).
 
 ---
 
-## ⚠️ Một Số Quy Định Phát Triển (Coding Conventions)
-- **Không tự ý cài đặt TailwindCSS** trừ khi có sự thống nhất từ trước.
-- Giữ cấu trúc component gọn gàng, tách biệt các khối xử lý logic (handlers) khỏi JSX.
-- Sử dụng các biểu tượng đồng bộ từ thư viện `lucide-react`.
-- Luôn kiểm tra tính tương thích và chạy lệnh `npm run lint` để đảm bảo code sạch sẽ trước khi commit.
+## ⚠️ Quy Định Code (Coding Conventions)
+- **Không tự ý cài đặt TailwindCSS** trừ khi có sự thống nhất từ trước của nhóm.
+- Đảm bảo các handler logic (xử lý sự kiện, API call) được định nghĩa riêng biệt và truyền từ cha xuống con một cách rõ ràng.
+- Toàn bộ Icon sử dụng thư viện đồng bộ `lucide-react`.
+- Luôn chạy lệnh `npm run lint` để kiểm tra mã nguồn sạch sẽ trước khi commit và push code lên GitHub.

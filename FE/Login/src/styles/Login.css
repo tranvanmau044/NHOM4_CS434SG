@@ -1,0 +1,265 @@
+    *{margin: 0; padding: 0; box-sizing: border-box;}
+
+body {
+  background: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+#root {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* LEFT */
+.left-panel {
+  width: 60%;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 38, 112, 0.7);
+}
+
+.content {
+  position: relative;
+  color: white;
+  max-width: 500px;
+  margin-left: 350px;
+  z-index: 2;
+}
+
+.logo-box {
+  width: 60px;
+  height: 60px;
+  border: 2px solid white;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+.container i {
+  color: #e4e6e9;
+  margin-bottom: 10px;
+
+  
+}
+.content h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+
+}
+
+
+.content p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.features {
+  margin-top: 50px;
+  display: flex;
+  margin-bottom: 30px;
+  gap: 120px;
+  font-size: 18px;
+}
+
+/* RIGHT */
+.right-panel {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+}
+
+.login-box {
+  width: 420px;
+}
+
+.login-box h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+  color: #0e0d0d; 
+}
+
+.login-box p {
+  color: #666;
+  margin-bottom: 35px;
+}
+
+.login-box label {
+  display: block;
+  text-align: left;
+  color: #0e0d0d;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 16px;
+  background: #f5f6f8;
+  border: 1px solid #171616;
+  color: #0e0d0d;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.password-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.password-header a {
+  color: #1f57e7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  margin-bottom: 25px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #1f57e7;
+  color: white;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.divider {
+  margin: 35px 0;
+  text-align: center;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  width: 40%;
+  height: 1px;
+  background: #ddd;
+  top: 50%;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider span {
+  background: white;
+  padding: 0 15px;
+  color: #777;
+}
+
+.google-btn {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #111111;
+  color: #0e0d0d; 
+
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+.google-btn i {
+  margin-right: 10px;
+  font-size: 20px;
+}
+.register {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.register a {
+  color: #1f57e7;
+  text-decoration: none;
+  font-weight: bold;
+}
+.password-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.password-container input {
+  width: 100%;
+  padding: 16px;
+  padding-right: 50px;
+  background: #f5f6f8;
+  border: 1px solid #171616;
+  color: #0e0d0d;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Error banner */
+.error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+/* Disabled inputs */
+.login-box input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

@@ -1,0 +1,18 @@
+{
+  // ─── Kết nối MySQL trong VS Code ────────────────────────────────────────────
+  // Extension cần cài: "Database Client" by Weijan Chen (ID: cweijan.vscode-database-client2)
+  // Sau khi cài → nhấn icon Database ở thanh bên trái → Add Connection → điền thông tin dưới
+
+  "database-client.connections": [
+    {
+      "name":     "MyTeam Library (Local)",
+      "type":     "MySQL",
+      "host":     "127.0.0.1",
+      "port":     3306,
+      "username": "root",
+      "password": "",
+      "database": "myteam_library",
+      "usingSSL": false
+    }
+  ]
+}

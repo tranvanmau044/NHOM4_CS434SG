@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "cweijan.vscode-database-client2",
+    "dsznajder.es7-react-js-snippets",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.vscode-json"
+  ]
+}
